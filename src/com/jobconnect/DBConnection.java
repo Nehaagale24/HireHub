@@ -10,7 +10,11 @@ public class DBConnection {
 		try {
 			String url="jdbc:mysql://localhost:3306/jobconnect_db";
 			String username="root";
-			String password = "Neha@24";
+			String password = System.getenv("DB_PASSWORD");
+			
+			 if (password == null || password.isEmpty()) {
+			        throw new RuntimeException("DB_PASSWORD environment variable is not set!");
+			    }
 			
 			con =DriverManager.getConnection(url, username, password);
 			System.out.println("Database Connection Successfully!!");
